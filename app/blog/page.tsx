@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { ContentArticleLink, FileTextIcon, GlossaryIcon } from "@/components/content/ContentArticleLink";
+import { ContentPageAnalytics } from "@/components/content/ContentPageAnalytics";
 import { BLOG_ARTICLES } from "@/lib/content";
 import { COPY } from "@/lib/copy";
 import { SITE } from "@/lib/constants";
@@ -15,6 +16,7 @@ export const metadata: Metadata = {
 export default function BlogPage() {
   return (
     <div className="content-page">
+      <ContentPageAnalytics page="blog" articleCount={BLOG_ARTICLES.length} />
       <div className="content-page-inner">
         <div className="content-page-intro">
           <h1 className="content-page-headline">{COPY.content.blog.headline}</h1>
@@ -23,7 +25,12 @@ export default function BlogPage() {
         <section aria-label="Content" className="content-article-list">
           <ul className="content-articles">
             <li>
-              <ContentArticleLink href="/glossary" icon={<GlossaryIcon />}>
+              <ContentArticleLink
+                href="/glossary"
+                icon={<GlossaryIcon />}
+                sourcePage="blog"
+                linkText={COPY.content.glossary.title}
+              >
                 {COPY.content.glossary.title}
               </ContentArticleLink>
             </li>
@@ -39,6 +46,8 @@ export default function BlogPage() {
                     <ContentArticleLink
                       href={`/blog/${article.slug}`}
                       icon={<FileTextIcon />}
+                      sourcePage="blog"
+                      linkText={article.title}
                     >
                       {article.title}
                     </ContentArticleLink>

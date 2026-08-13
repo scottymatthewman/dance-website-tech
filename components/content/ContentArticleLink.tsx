@@ -1,4 +1,7 @@
+"use client";
+
 import Link from "next/link";
+import posthog from "posthog-js";
 import type { ReactNode } from "react";
 
 export function FileTextIcon() {
@@ -75,15 +78,34 @@ type ContentArticleLinkProps = {
   href: string;
   icon: ReactNode;
   children: ReactNode;
+  sourcePage: "blog" | "glossary";
+  linkText: string;
 };
 
 export function ContentArticleLink({
   href,
   icon,
   children,
+  sourcePage,
+  linkText,
 }: ContentArticleLinkProps) {
   return (
-    <Link className="content-article-link" href={href}>
+    <Link
+      className="content-article-link"
+      href={href}
+      onClick={() => {
+        posthog.capture("content_link_clicked", {
+          href,
+          link_text: linkText,
+          source_page: sourcePage,
+          link_type: href.startsWith("/glossary")
+            ? "glossary"
+            : href.startsWith("/blog")
+              ? "blog_article"
+              : "other",
+        });
+      }}
+    >
       <span className="content-article-label">
         {icon}
         <span>{children}</span>
