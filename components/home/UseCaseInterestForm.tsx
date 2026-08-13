@@ -70,11 +70,7 @@ export function UseCaseInterestForm({
     try {
       const response = await fetch("/api/use-case-interest", {
         method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          "x-posthog-distinct-id": posthog.get_distinct_id() ?? "",
-          "x-posthog-session-id": posthog.get_session_id() ?? "",
-        },
+        headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           email: trimmedEmail,
           events: trimmedEvents,
@@ -93,6 +89,7 @@ export function UseCaseInterestForm({
         return;
       }
 
+      posthog.identify(trimmedEmail, { email: trimmedEmail });
       posthog.capture("use_case_interest_submitted");
       recordUseCaseSubmission();
       updateStatus("success");

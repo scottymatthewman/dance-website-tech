@@ -29,7 +29,7 @@ export function useViewportCenterTimedReveal({
 
   useEffect(() => {
     if (!enabled) {
-      setProgress(0);
+      triggeredRef.current = false;
       return;
     }
 

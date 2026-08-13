@@ -70,14 +70,17 @@ export async function POST(request: Request) {
     );
   }
 
-  const distinctId = request.headers.get("x-posthog-distinct-id") ?? email;
+  const distinctId = request.headers.get("x-posthog-distinct-id");
   const posthog = getPostHogClient();
-  posthog.capture({
-    distinctId,
-    event: "use_case_interest_submitted",
-    properties: { source: "api" },
-  });
-  await posthog.flush();
+
+  if (distinctId && posthog) {
+    posthog.capture({
+      distinctId,
+      event: "use_case_interest_submitted",
+      properties: { source: "api" },
+    });
+    await posthog.flush();
+  }
 
   return Response.json({ ok: true });
 }

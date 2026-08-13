@@ -2,9 +2,20 @@ import { PostHog } from "posthog-node";
 
 let posthogClient: PostHog | null = null;
 
-export function getPostHogClient(): PostHog {
+export function getPostHogClient(): PostHog | null {
+  const projectToken = process.env.NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN;
+
+  if (!projectToken) {
+    if (process.env.NODE_ENV === "development") {
+      throw new Error(
+        "NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN variable required by PostHog is missing or un-configured, this causes events to be silently missed. This error stops appearing once NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN is configured",
+      );
+    }
+    return null;
+  }
+
   if (!posthogClient) {
-    posthogClient = new PostHog(process.env.NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN!, {
+    posthogClient = new PostHog(projectToken, {
       host: process.env.NEXT_PUBLIC_POSTHOG_HOST,
       flushAt: 1,
       flushInterval: 0,

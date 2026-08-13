@@ -99,11 +99,7 @@ export function EmailCaptureForm({
     try {
       const response = await fetch("/api/waitlist", {
         method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          "x-posthog-distinct-id": posthog.get_distinct_id() ?? "",
-          "x-posthog-session-id": posthog.get_session_id() ?? "",
-        },
+        headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ email: trimmed }),
       });
 
@@ -112,6 +108,7 @@ export function EmailCaptureForm({
         return;
       }
 
+      posthog.identify(trimmed, { email: trimmed });
       posthog.capture("waitlist_signup_completed", {
         variant: variant,
       });

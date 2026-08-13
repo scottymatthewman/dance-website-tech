@@ -31,11 +31,11 @@ export function useScrollTrackState(
   const [state, setState] = useState<ScrollTrackState>(() =>
     getScrollTrackState(0, 1, DEFAULT_LAYOUT),
   );
-  const layoutRef = useRef(layout);
   const frameRefsRef = useRef(frameRefs);
 
-  layoutRef.current = layout;
-  frameRefsRef.current = frameRefs;
+  useEffect(() => {
+    frameRefsRef.current = frameRefs;
+  }, [frameRefs]);
 
   useEffect(() => {
     let frameId = 0;
@@ -46,12 +46,12 @@ export function useScrollTrackState(
       const nextState = getScrollTrackState(
         window.scrollY,
         viewportHeight,
-        layoutRef.current,
+        layout,
       );
 
       const refs = frameRefsRef.current;
       if (refs) {
-        applyScrollTrackFrame(nextState, layoutRef.current, refs);
+        applyScrollTrackFrame(nextState, layout, refs);
       }
 
       setState(nextState);
