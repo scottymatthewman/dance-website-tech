@@ -1,27 +1,14 @@
-import { Resend } from "resend";
+import {
+  getResendClient,
+  getResendFromEmail,
+  getResendToEmail,
+} from "@/lib/resend-client";
 
-type FormNotificationKind = "waitlist" | "use-case";
-
-function getResendClient(): Resend | null {
-  const apiKey = process.env.RESEND_API_KEY;
-  if (!apiKey) {
-    return null;
-  }
-
-  return new Resend(apiKey);
-}
+type FormNotificationKind = "use-case";
 
 function getNotificationContent(
-  kind: FormNotificationKind,
   fields: { email: string; events?: string },
 ): { subject: string; text: string } {
-  if (kind === "waitlist") {
-    return {
-      subject: "New waitlist signup",
-      text: `New waitlist signup\n\nEmail: ${fields.email}`,
-    };
-  }
-
   return {
     subject: "New use case interest",
     text: `New use case interest\n\nEmail: ${fields.email}\n\nEvents:\n${fields.events ?? ""}`,
@@ -33,15 +20,15 @@ export async function sendFormNotification(
   fields: { email: string; events?: string },
 ): Promise<boolean> {
   const resend = getResendClient();
-  const from = process.env.RESEND_FROM_EMAIL;
-  const to = process.env.RESEND_TO_EMAIL ?? "hello@usedance.com";
+  const from = getResendFromEmail();
+  const to = getResendToEmail();
 
   if (!resend || !from) {
     console.error("[resend] Missing RESEND_API_KEY or RESEND_FROM_EMAIL");
     return false;
   }
 
-  const { subject, text } = getNotificationContent(kind, fields);
+  const { subject, text } = getNotificationContent(fields);
 
   try {
     const { error } = await resend.emails.send({

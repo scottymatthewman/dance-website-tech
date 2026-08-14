@@ -79,9 +79,9 @@ export function EmailCaptureForm({
 }: EmailCaptureFormProps) {
   const styles = variantStyles[variant];
   const [email, setEmail] = useState("");
-  const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">(
-    "idle",
-  );
+  const [status, setStatus] = useState<
+    "idle" | "loading" | "success" | "error" | "server-error"
+  >("idle");
   const { onFocus: handleInputFocus, onTouchStart: handleInputTouchStart, onTouchEnd: handleInputTouchEnd } =
     useMobileInputFocusHandler();
 
@@ -104,7 +104,7 @@ export function EmailCaptureForm({
       });
 
       if (!response.ok) {
-        setStatus("error");
+        setStatus(response.status === 400 ? "error" : "server-error");
         return;
       }
 
@@ -115,7 +115,7 @@ export function EmailCaptureForm({
       setStatus("success");
       setEmail("");
     } catch {
-      setStatus("error");
+      setStatus("server-error");
     }
   }
 
@@ -139,7 +139,7 @@ export function EmailCaptureForm({
         className={cn(
           SHELL_LAYOUT,
           styles.shell,
-          status === "error" && styles.shellError,
+          (status === "error" || status === "server-error") && styles.shellError,
         )}
       >
         <PaperPlaneIcon className={styles.icon} />
@@ -156,7 +156,7 @@ export function EmailCaptureForm({
           value={email}
           onChange={(event) => {
             setEmail(event.target.value);
-            if (status === "error") setStatus("idle");
+            if (status === "error" || status === "server-error") setStatus("idle");
           }}
           onTouchStart={handleInputTouchStart}
           onTouchEnd={handleInputTouchEnd}
@@ -175,9 +175,11 @@ export function EmailCaptureForm({
           {status === "loading" ? COPY.emailCapture.loading : buttonLabel}
         </button>
       </div>
-      {status === "error" ? (
+      {status === "error" || status === "server-error" ? (
         <p className={cn("text-sm leading-normal", styles.error)}>
-          {COPY.emailCapture.error}
+          {status === "error"
+            ? COPY.emailCapture.error
+            : COPY.emailCapture.serverError}
         </p>
       ) : null}
     </form>

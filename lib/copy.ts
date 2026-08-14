@@ -236,6 +236,7 @@ export const COPY = {
     loading: "Submitting…",
     success: "You're on the list. We'll be in touch soon.",
     error: "Please enter a valid email address.",
+    serverError: "Something went wrong. Please try again in a moment.",
   },
   emailCaptureBleed: {
     headline: "Unlock event agents for your team.",

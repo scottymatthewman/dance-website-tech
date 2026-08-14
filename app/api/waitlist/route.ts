@@ -1,5 +1,5 @@
-import { sendFormNotification } from "@/lib/form-notifications";
 import { getPostHogClient } from "@/lib/posthog-server";
+import { addWaitlistContact, sendWaitlistConfirmation } from "@/lib/waitlist";
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -24,13 +24,17 @@ export async function POST(request: Request) {
     return Response.json({ error: "Invalid email address" }, { status: 400 });
   }
 
-  const delivered = await sendFormNotification("waitlist", { email });
+  const contactResult = await addWaitlistContact(email);
 
-  if (!delivered) {
+  if (!contactResult.ok) {
     return Response.json(
       { error: "Unable to process signup right now" },
       { status: 503 },
     );
+  }
+
+  if (!contactResult.isDuplicate) {
+    await sendWaitlistConfirmation(email);
   }
 
   const distinctId = request.headers.get("x-posthog-distinct-id");
