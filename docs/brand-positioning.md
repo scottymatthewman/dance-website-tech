@@ -2,7 +2,7 @@
 
 Living reference for copy, content, and SEO work. Source of truth for on-site messaging is [`lib/copy.ts`](../lib/copy.ts); update that file when homepage copy changes, then refresh this doc if positioning shifts.
 
-**Site:** [usedance.com](https://usedance.com) · **Product:** Dance · **Primary CTA:** Get early access / Join waitlist
+**Site:** [usedance.tech](https://usedance.tech) · **Product:** Dance · **Primary CTA:** Get early access / Join waitlist
 
 ---
 

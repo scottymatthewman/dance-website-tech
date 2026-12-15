@@ -13,7 +13,7 @@ if (!projectToken) {
     api_host: "/ingest",
     defaults: "2026-01-30",
     capture_exceptions: true,
-    tracing_headers: ["www.usedance.com"],
+    tracing_headers: ["www.usedance.tech", "usedance.tech"],
     debug: process.env.NODE_ENV === "development",
   });
 }

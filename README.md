@@ -1,6 +1,6 @@
 # Dance marketing site
 
-Marketing site for [Dance](https://usedance.com) — event planning workspace for teams and event agents.
+Marketing site for [Dance](https://usedance.tech) — event planning workspace for teams and event agents.
 
 ## Development
 
