@@ -54,3 +54,6 @@ scripts/font-sources/
 AGENTS.md
 CLAUDE.md
 .env.local
+/dist/
+.vinext/
+.cloudflare/

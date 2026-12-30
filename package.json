@@ -13,30 +13,43 @@
     "check-font-subset:all": "node scripts/check-font-subset.mjs --all",
     "prepare": "sh scripts/install-githooks.sh",
     "knip": "knip",
-    "compress-images": "node scripts/compress-public-images.mjs"
+    "compress-images": "node scripts/compress-public-images.mjs",
+    "dev:vinext": "vite dev --port 3001",
+    "build:vinext": "vite build",
+    "start:vinext": "vite preview",
+    "deploy:vinext": "vinext-cloudflare deploy"
   },
   "dependencies": {
+    "@vinext/cloudflare": "^1.5.1",
     "clsx": "^2.1.1",
     "next": "16.2.6",
     "posthog-js": "^1.417.0",
     "posthog-node": "^5.49.0",
-    "react": "19.2.4",
-    "react-dom": "19.2.4",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-server-dom-webpack": "^19.3.1",
     "resend": "^6.17.2",
-    "tailwind-merge": "^3.6.0"
+    "tailwind-merge": "^3.6.0",
+    "vinext": "^1.4.9"
   },
   "devDependencies": {
+    "@cloudflare/vite-plugin": "^2.2.3",
     "@tailwindcss/postcss": "^4",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "@vitejs/plugin-react": "^6.4.0",
+    "@vitejs/plugin-rsc": "^0.5.41",
     "agentation": "^3.0.2",
+    "cf": "^1.4.0",
     "eslint": "^9",
     "eslint-config-next": "16.2.6",
     "knip": "^6.26.0",
     "playwright-core": "^1.61.1",
     "sharp": "^0.35.3",
     "tailwindcss": "^4",
-    "typescript": "^5"
-  }
+    "typescript": "^5",
+    "vite": "^8.4.6"
+  },
+  "type": "module"
 }
